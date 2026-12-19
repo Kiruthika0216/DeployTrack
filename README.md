@@ -181,3 +181,16 @@ The objective of DeployTrack is to provide a centralized platform for managing s
 
 **GitHub Repository:**  
 https://github.com/Kiruthika0216/DeployTrack
+## 📸 Application Screenshots
+
+### Dashboard Overview
+![Dashboard](screenshots/dashboard-overview.png)
+
+### Deployment Analytics
+![Deployment Analytics](screenshots/deployment-charts.png)
+
+### Recent Projects
+![Recent Projects](screenshots/recent-projects.png)
+
+### Incident Management
+![Recent Incidents](screenshots/recent-incidents.png)
