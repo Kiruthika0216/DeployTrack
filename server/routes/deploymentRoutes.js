@@ -7,6 +7,7 @@ const {
   createDeployment,
   getDeployments,
   updateDeploymentStatus,
+  updateDeploymentLogs,
 } = require("../controllers/deploymentController");
 
 // Create deployment
@@ -17,5 +18,8 @@ router.get("/", protect, getDeployments);
 
 // Update deployment status
 router.patch("/:id/status", protect, updateDeploymentStatus);
+
+// Update deployment logs
+router.patch("/:id/logs", protect, updateDeploymentLogs);
 
 module.exports = router;

@@ -29,6 +29,7 @@ DeployTrack is a MERN-stack web application designed to manage software projects
   - Failed
 - View deployment details and logs.
 - Update deployment statuses.
+- Edit existing deployment logs.
 
 **Note:** Deployment statuses are currently updated manually through the application.
 
@@ -43,6 +44,8 @@ DeployTrack is a MERN-stack web application designed to manage software projects
   - Open
   - In Progress
   - Resolved
+- Update incident descriptions.
+- Edit incident details after creation.
 
 ### 5. Dashboard & Analytics
 - View project, deployment, and incident statistics.
@@ -77,6 +80,29 @@ DeployTrack is a MERN-stack web application designed to manage software projects
 - GitHub
 - Code0 VS Code Extension
 
+## 📸 Application Screenshots
+
+### 1. Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Project Management
+![Projects](screenshots/projects.png)
+
+### 3. Deployment Management
+![Deployments](screenshots/deployments.png)
+
+### 4. Deployment Details & Logs
+![Deployment Details](screenshots/deployment-details.png)
+
+### 5. Incident Management
+![Incidents](screenshots/incidents.png)
+
+### 6. Incident Details
+![Incident Details](screenshots/incident-details.png)
+
+### 7. Analytics
+![Analytics](screenshots/analytics.png)
+
 ## 📁 Project Structure
 
 ```text
@@ -107,8 +133,16 @@ DeployTrack/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
-│   ├── .env
 │   └── server.js
+│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── projects.png
+│   ├── deployments.png
+│   ├── deployment-details.png
+│   ├── incidents.png
+│   ├── incident-details.png
+│   └── analytics.png
 │
 ├── .gitignore
 └── README.md
@@ -181,16 +215,3 @@ The objective of DeployTrack is to provide a centralized platform for managing s
 
 **GitHub Repository:**  
 https://github.com/Kiruthika0216/DeployTrack
-## 📸 Application Screenshots
-
-### Dashboard Overview
-![Dashboard](screenshots/dashboard-overview.png)
-
-### Deployment Analytics
-![Deployment Analytics](screenshots/deployment-charts.png)
-
-### Recent Projects
-![Recent Projects](screenshots/recent-projects.png)
-
-### Incident Management
-![Recent Incidents](screenshots/recent-incidents.png)

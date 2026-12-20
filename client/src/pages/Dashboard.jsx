@@ -6,7 +6,7 @@ import {
   Rocket,
   AlertTriangle,
   ChartNoAxesCombined,
-  Settings,
+  
   LogOut,
   Activity,
 } from "lucide-react";
@@ -24,6 +24,7 @@ import {
   YAxis,
   CartesianGrid,
 } from "recharts";
+import Sidebar from "../components/Sidebar";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -115,7 +116,7 @@ const chartColors = ["#22c55e", "#ef4444", "#8b5cf6", "#f59e0b"];
     { name: "Deployments", icon: Rocket, path: "/deployments" },
     { name: "Incidents", icon: AlertTriangle, path: "/incidents" },
     { name: "Analytics", icon: ChartNoAxesCombined, path: "/analytics" },
-    { name: "Settings", icon: Settings, path: "/settings" },
+   
   ];
 
   if (loading) {
@@ -124,38 +125,7 @@ const chartColors = ["#22c55e", "#ef4444", "#8b5cf6", "#f59e0b"];
 
   return (
     <div className="app-layout">
-      <aside className="sidebar">
-        <div className="sidebar-brand">
-          <Activity size={27} />
-          <h2>DeployTrack</h2>
-        </div>
-
-        <p className="sidebar-label">MAIN MENU</p>
-
-        <nav className="sidebar-nav">
-          {navigationItems.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <button
-                key={item.name}
-                className={`nav-item ${
-                  item.name === "Dashboard" ? "active" : ""
-                }`}
-                onClick={() => navigate(item.path)}
-              >
-                <Icon size={19} />
-                <span>{item.name}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        <button className="logout-button" onClick={handleLogout}>
-          <LogOut size={19} />
-          <span>Logout</span>
-        </button>
-      </aside>
+      <Sidebar />
 
       <main className="main-content">
         <header className="topbar">
@@ -224,17 +194,20 @@ const chartColors = ["#22c55e", "#ef4444", "#8b5cf6", "#f59e0b"];
 
 <section className="data-section">
   <h2>Deployment Analytics</h2>
+  <p className="chart-subtitle">
+    Monitor deployment performance and status distribution.
+  </p>
 
   <div className="charts-container">
 
-    {/* PIE CHART */}
+    {/* DEPLOYMENT DONUT CHART */}
     <div className="chart-card">
       <h3>Deployment Status Distribution</h3>
 
       {totalDeployments === 0 ? (
         <p>No deployment data available.</p>
       ) : (
-        <ResponsiveContainer width="100%" height={300}>
+        <ResponsiveContainer width="100%" height={320}>
           <PieChart>
             <Pie
               data={deploymentChartData}
@@ -242,8 +215,10 @@ const chartColors = ["#22c55e", "#ef4444", "#8b5cf6", "#f59e0b"];
               nameKey="name"
               cx="50%"
               cy="50%"
-              outerRadius={100}
-              label
+              innerRadius={70}
+              outerRadius={110}
+              paddingAngle={5}
+              stroke="none"
             >
               {deploymentChartData.map((entry, index) => (
                 <Cell
@@ -253,32 +228,76 @@ const chartColors = ["#22c55e", "#ef4444", "#8b5cf6", "#f59e0b"];
               ))}
             </Pie>
 
-            <Tooltip />
-            <Legend />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "#151c30",
+                border: "1px solid #374151",
+                borderRadius: "12px",
+                color: "#ffffff",
+              }}
+            />
+
+            <Legend
+              verticalAlign="bottom"
+              iconType="circle"
+            />
           </PieChart>
         </ResponsiveContainer>
       )}
     </div>
 
-    {/* BAR CHART */}
+    {/* DEPLOYMENT BAR CHART */}
     <div className="chart-card">
       <h3>Deployment Status Overview</h3>
 
-      <ResponsiveContainer width="100%" height={300}>
-        <BarChart data={deploymentBarData}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+      <ResponsiveContainer width="100%" height={320}>
+        <BarChart
+          data={deploymentBarData}
+          margin={{ top: 20, right: 15, left: 0, bottom: 10 }}
+        >
+          <defs>
+            <linearGradient id="deploymentGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#a78bfa" />
+              <stop offset="100%" stopColor="#6d28d9" />
+            </linearGradient>
+          </defs>
 
-          <XAxis dataKey="name" stroke="#aab4cc" />
-          <YAxis allowDecimals={false} stroke="#aab4cc" />
+          <CartesianGrid
+            strokeDasharray="3 3"
+            stroke="#303a52"
+            vertical={false}
+          />
 
-          <Tooltip />
-          <Legend />
+          <XAxis
+            dataKey="name"
+            stroke="#aab4cc"
+            tickLine={false}
+            axisLine={false}
+          />
+
+          <YAxis
+            allowDecimals={false}
+            stroke="#aab4cc"
+            tickLine={false}
+            axisLine={false}
+          />
+
+          <Tooltip
+            cursor={{ fill: "rgba(139, 92, 246, 0.08)" }}
+            contentStyle={{
+              backgroundColor: "#151c30",
+              border: "1px solid #374151",
+              borderRadius: "12px",
+              color: "#ffffff",
+            }}
+          />
 
           <Bar
             dataKey="count"
             name="Deployments"
-            fill="#8b5cf6"
-            radius={[6, 6, 0, 0]}
+            fill="url(#deploymentGradient)"
+            radius={[8, 8, 0, 0]}
+            barSize={45}
           />
         </BarChart>
       </ResponsiveContainer>
@@ -286,14 +305,18 @@ const chartColors = ["#22c55e", "#ef4444", "#8b5cf6", "#f59e0b"];
 
   </div>
 </section>
-
         <section className="data-section">
           <h2>Recent Projects</h2>
           {projects.length === 0 ? (
             <p>No projects found.</p>
           ) : (
             projects.map((project) => (
-              <div className="data-card" key={project._id}>
+              <div
+  className="data-card"
+  key={project._id}
+  onClick={() => navigate(`/projects/${project._id}`)}
+  style={{ cursor: "pointer" }}
+>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <span>Status: {project.status}</span>
@@ -308,7 +331,12 @@ const chartColors = ["#22c55e", "#ef4444", "#8b5cf6", "#f59e0b"];
             <p>No deployments found.</p>
           ) : (
             deployments.map((deployment) => (
-              <div className="data-card" key={deployment._id}>
+              <div
+  className="data-card"
+  key={deployment._id}
+  onClick={() => navigate(`/deployments/${deployment._id}`)}
+  style={{ cursor: "pointer" }}
+>
                 <h3>{deployment.project?.name || "Project"}</h3>
                 <p>Version: {deployment.version}</p>
                 <p>Environment: {deployment.environment}</p>
@@ -324,7 +352,12 @@ const chartColors = ["#22c55e", "#ef4444", "#8b5cf6", "#f59e0b"];
             <p>No incidents found.</p>
           ) : (
             incidents.map((incident) => (
-              <div className="data-card" key={incident._id}>
+              <div
+  className="data-card"
+  key={incident._id}
+  onClick={() => navigate(`/incidents/${incident._id}`)}
+  style={{ cursor: "pointer" }}
+>
                 <h3>{incident.title}</h3>
                 <p>{incident.description}</p>
                 <p>Severity: {incident.severity}</p>

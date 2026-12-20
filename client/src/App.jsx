@@ -9,6 +9,7 @@ import Deployments from "./pages/Deployments";
 import DeploymentDetails from "./pages/DeploymentDetails";
 import Incidents from "./pages/Incidents";
 import Analytics from "./pages/Analytics";
+import IncidentDetails from "./pages/IncidentDetails";
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
 
@@ -30,6 +31,14 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route
+  path="/incidents/:id"
+  element={
+    <ProtectedRoute>
+      <IncidentDetails />
+    </ProtectedRoute>
+  }
+/>
       <Route
   path="/analytics"
   element={

@@ -102,3 +102,39 @@ exports.updateDeploymentStatus = async (req, res) => {
     });
   }
 };
+// UPDATE DEPLOYMENT LOGS
+exports.updateDeploymentLogs = async (req, res) => {
+  try {
+    const { logs } = req.body;
+
+    if (typeof logs !== "string") {
+      return res.status(400).json({
+        message: "Deployment logs must be text.",
+      });
+    }
+
+    const deployment = await Deployment.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        deployedBy: req.user.id,
+      },
+      { logs },
+      { new: true, runValidators: true }
+    );
+
+    if (!deployment) {
+      return res.status(404).json({
+        message: "Deployment not found.",
+      });
+    }
+
+    res.status(200).json({
+      message: "Deployment logs updated successfully!",
+      deployment,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
