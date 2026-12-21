@@ -208,7 +208,25 @@ Open the local URL displayed by Vite in your browser.
 ## 🎯 Project Objective
 
 The objective of DeployTrack is to provide a centralized platform for managing software projects, tracking deployment activities, and handling incidents. It helps development teams organize deployment information and monitor project operations through a single dashboard.
+## 🧪 Testing
 
+The following major application workflows were manually tested:
+
+- User registration and login.
+- Project creation and project listing.
+- Deployment creation and status updates.
+- Editing and saving deployment logs.
+- Incident creation and incident status updates.
+- Editing and saving incident descriptions.
+- Dashboard statistics and analytics display.
+- Data persistence after refreshing the application.
+
+## ⚠️ Known Limitations
+
+- Deployment statuses are updated manually; automated CI/CD integration is not implemented.
+- GitHub repository URLs are entered manually; automatic repository synchronization is not available.
+- Security recommendations identified by CodeZero require further review and verification.
+- The application currently focuses on core project, deployment, and incident management features.
 ## 👩‍💻 Developer
 
 **Developed by:** Kiruthika0216
