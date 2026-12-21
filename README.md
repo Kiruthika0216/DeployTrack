@@ -215,3 +215,32 @@ The objective of DeployTrack is to provide a centralized platform for managing s
 
 **GitHub Repository:**  
 https://github.com/Kiruthika0216/DeployTrack
+## CodeZero Development Activities
+
+CodeZero AI IDE was used to analyze the DeployTrack MERN application and assist with reviewing its architecture and potential security concerns.
+
+### Activity 1: Project Architecture Analysis
+
+- **How CodeZero helped:** Examined the project structure, frontend, backend, dependencies, and database configuration.
+- **Independent verification:** Reviewed the identified folders and files in the project repository.
+- **Outcome:** Gained a clearer understanding of the application's architecture and organization.
+
+
+
+### Activity 2: Security Analysis
+
+- **How CodeZero helped:** Reviewed the application and identified potential security concerns involving resource ownership checks, repository URL validation, input sanitization, CSRF protection, MongoDB error handling, and JWT secret validation.
+- **Independent verification:** Reviewed the suggested concerns as recommendations and distinguished potential issues from confirmed vulnerabilities.
+- **Outcome:** Obtained a list of security areas requiring further review and improvement.
+
+
+
+### Activity 3: Analysis Report Generation
+
+- **How CodeZero helped:** Generated a detailed Markdown analysis report named `DeployTrack_analysis.md`.
+- **Independent verification:** Reviewed the generated report and its project overview and architecture details.
+- **Outcome:** Obtained a structured analysis report documenting the project architecture and review findings.
+
+
+
+**Note:** CodeZero's security findings are potential concerns identified during analysis. They should not be interpreted as confirmed vulnerabilities or completed fixes.
