@@ -244,3 +244,6 @@ CodeZero AI IDE was used to analyze the DeployTrack MERN application and assist 
 
 
 **Note:** CodeZero's security findings are potential concerns identified during analysis. They should not be interpreted as confirmed vulnerabilities or completed fixes.
+![Architecture Analysis](codezero-screenshots/architecture-analysis.png)
+![Security Analysis](codezero-screenshots/security-analysis.png)
+![Report Generation](codezero-screenshots/report-generation.png)
